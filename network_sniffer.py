@@ -1,25 +1,7 @@
 #!/usr/bin/env python3
-"""
-Basic Network Sniffer
-----------------------
-A Python-based packet sniffer built with Scapy for the CodeAlpha
-Cybersecurity Internship (Task 1).
 
-What it does:
-  - Captures live network traffic packet-by-packet
-  - Parses and displays: source/destination IP, protocol, ports, and a
-    short payload preview
-  - Optionally filters by protocol (TCP / UDP / ICMP) or by interface
-  - Optionally saves captured traffic to a .pcap file for later analysis
-    (e.g. in Wireshark)
 
-IMPORTANT:
-  - Capturing raw packets requires elevated privileges.
-    Run with: sudo python3 network_sniffer.py   (Linux/macOS)
-    Run an elevated (Administrator) terminal on Windows.
-  - Only run this on networks/devices you own or have explicit
-    permission to monitor. Sniffing traffic you don't own may be illegal.
-"""
+
 
 import argparse
 from datetime import datetime
@@ -27,9 +9,7 @@ from datetime import datetime
 from scapy.all import sniff, wrpcap, IP, TCP, UDP, ICMP, Raw
 
 
-# ---------------------------------------------------------------------------
-# Globals used to keep simple running statistics while the sniffer is active
-# ---------------------------------------------------------------------------
+
 captured_packets = []
 stats = {"TCP": 0, "UDP": 0, "ICMP": 0, "OTHER": 0, "TOTAL": 0}
 
